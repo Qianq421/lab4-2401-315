@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书促销活动 - 国庆大放价 | 动画版</title>
+    <style>
+        /* ========== 全局样式 & 盒子模型重置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', Roboto, Arial, sans-serif;
+            background-color: #f5efe6;
+            color: #333;
+        }
+
+        /* 清除浮动 */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* ========== 固定定位：右侧悬浮促销卡片 ========== */
+        .fixed-side-ad {
+            position: fixed;
+            right: 20px;
+            top: 200px;
+            width: 140px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 13px;
+        }
+        .fixed-side-ad:hover {
+            transform: scale(1.05);
+        }
+        .fixed-side-ad h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #ffd966;
+            display: inline-block;
+        }
+        .fixed-side-ad p {
+            margin: 6px 0;
+        }
+
+        /* ========== 页面容器 ========== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffaf5;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+        }
+
+        /* ========== 头部区域 ========== */
+        .hero-header {
+            background: linear-gradient(135deg, #d43f1a, #b52e0a);
+            color: #fff9e8;
+            padding: 25px 30px 20px;
+            position: relative;
+            text-align: center;
+            border-bottom: 4px solid #ffcd7e;
+        }
+        .hero-header h1 {
+            font-size: 52px;
+            letter-spacing: 6px;
+            font-weight: 800;
+            text-shadow: 3px 3px 0 #8b2c0a;
+        }
+        .hero-header .sub {
+            font-size: 22px;
+            margin: 8px 0;
+            font-style: italic;
+        }
+        .hero-header .tagline {
+            font-size: 18px;
+            background: #ffea9e;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            color: #b43b12;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* 导航菜单 */
+        .nav-menu {
+            background: #fff1e0;
+            padding: 0 20px;
+            border-bottom: 1px solid #ffd8ae;
+            position: relative;
+        }
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+        }
+        .nav-menu ul li a {
+            display: inline-block;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #a23d1a;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .nav-menu ul li a:hover {
+            color: #e66a2c;
+            border-bottom: 3px solid #e66a2c;
+            transform: translateY(-2px);
+        }
+        .relative-deco {
+            position: absolute;
+            right: 20px;
+            top: 8px;
+            font-size: 12px;
+            background: #ffb347;
+            padding: 2px 12px;
+            border-radius: 20px;
+            color: #4a1e08;
+        }
+
+        /* 头部右侧图标区（购物车、搜索框） */
+        .header-icons {
+            position: absolute;
+            right: 30px;
+            top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+        .icon-btn {
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            color: white;
+        }
+        /* 图标动画：购物车、搜索框鼠标悬停旋转 */
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* ========== 轮播图区域 ========== */
+        .carousel-section {
+            padding: 20px;
+            background: #fff5e8;
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .carousel-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: slideUp 12s infinite;
+            opacity: 0;
+        }
+        /* 从下向上切换轮播动画 */
+        @keyframes slideUp {
+            0% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            8% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            33% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+        .carousel-slide:nth-child(1) { animation-delay: 0s; }
+        .carousel-slide:nth-child(2) { animation-delay: 4s; }
+        .carousel-slide:nth-child(3) { animation-delay: 8s; }
+
+        /* ========== 三栏浮动布局 ========== */
+        .main-layout {
+            padding: 25px 20px;
+        }
+
+        /* 左侧栏 */
+        .left-nav {
+            float: left;
+            width: 23%;
+            background: #fff7ef;
+            border-radius: 16px;
+            border: 1px solid #f7e2ca;
+            padding: 18px 12px;
+            margin-right: 2%;
+            position: relative;
+        }
+        .left-nav h3 {
+            font-size: 20px;
+            color: #c04518;
+            border-left: 5px solid #ff914d;
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+        .category-list {
+            list-style: none;
+        }
+        .category-list li {
+            margin: 12px 0;
+            border-bottom: 1px dashed #ffdec2;
+            padding-bottom: 6px;
+        }
+        .category-list li a {
+            text-decoration: none;
+            color: #7b4a2a;
+            font-size: 14px;
+            display: block;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .category-list li a:hover {
+            color: #e96b2c;
+            transform: translateX(5px);
+            font-weight: 500;
+        }
+        .left-abs-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff884d;
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* 中间栏 */
+        .center-content {
+            float: left;
+            width: 50%;
+            margin-right: 2%;
+        }
+
+        /* 第一排第一列 */
+        .feature-first {
+            background: #ffffff;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            border: 1px solid #ffdbb5;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .featured-item {
+            display: flex;
+            padding: 16px;
+            position: relative;
+            cursor: pointer;
+        }
+        .featured-item:hover {
+            background: #fff8f0;
+        }
+        .feature-img {
+            width: 110px;
+            height: 140px;
+            background: #f1e3d4;
+            border-radius: 12px;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .feature-info h4 {
+            font-size: 20px;
+            color: #bb491e;
+            margin-bottom: 10px;
+        }
+        .feature-info p {
+            color: #ff6f3c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .abs-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e63946;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .hover-mask {
+            display: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.75);
+            color: #ffdd99;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .featured-item:hover .hover-mask {
+            display: block;
+        }
+
+        /* 热门推荐 - 带图片 + 悬停动效（右移、阴影加深、放大） */
+        .hot-section {
+            margin: 30px 0;
+        }
+        .hot-section h3, .new-table-section h3 {
+            font-size: 22px;
+            border-left: 5px solid #ff8c42;
+            padding-left: 15px;
+            margin-bottom: 18px;
+            color: #6b3a1c;
+        }
+        .hot-goods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .hot-card {
+            width: calc(33.33% - 12px);
+            background: #fef6ed;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #ffe0c0;
+        }
+        /* 热门图书动效：鼠标悬停时右移、阴影加深、放大 */
+        .hot-card:hover {
+            transform: translateX(8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: #fff3e6;
+        }
+        .hot-card .book-img-small {
+            width: 80px;
+            height: 100px;
+            margin: 0 auto 8px;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .hot-card:hover .book-img-small {
+            transform: scale(1.05);
+        }
+        .hot-card .book-img-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hot-card p {
+            font-weight: 600;
+            margin: 8px 0 4px;
+            font-size: 13px;
+        }
+        .hot-card .price {
+            color: #e66a2c;
+            font-weight: bold;
+        }
+
+        /* 新书上市表格 */
+        .new-table-section {
+            margin-top: 30px;
+        }
+        .book-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fffcf7;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .book-table th, .book-table td {
+            border: 1px solid #f2e0cd;
+            padding: 12px 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .book-table th {
+            background: #ffe1c4;
+            color: #9b4a22;
+            font-weight: 600;
+        }
+        .book-table td {
+            color: #5a3e2a;
+        }
+        .book-table tr:hover td {
+            background-color: #fff5ea;
+        }
+
+        /* 右侧栏 */
+        .right-ads {
+            float: left;
+            width: 23%;
+            background: #fff6ec;
+            border-radius: 16px;
+            border: 1px solid #f7e2ca;
+            padding: 18px 12px;
+        }
+        .promo-card {
+            background: #fff0e0;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .promo-card h4 {
+            font-size: 18px;
+            color: #e05a2a;
+            border-bottom: 2px solid #ffb56b;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .promo-card ul {
+            list-style: none;
+            margin: 12px 0;
+        }
+        .promo-card li {
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        /* 登录按钮悬停动画：背景色渐变、缩放 */
+        .coupon {
+            background: #ff914d;
+            text-align: center;
+            padding: 8px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .coupon:hover {
+            background: linear-gradient(135deg, #ff6b35, #ff914d);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.3);
+        }
+        .ad-img {
+            background: #ffe6cf;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .ad-img .banner-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 8px;
+        }
+
+        /* 页脚 */
+        .footer {
+            clear: both;
+            background: #302015;
+            color: #ffdebc;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .left-nav, .center-content, .right-ads {
+                float: none;
+                width: 100%;
+                margin: 0 0 20px 0;
+            }
+            .hot-card {
+                width: calc(50% - 12px);
+            }
+            .header-icons {
+                position: relative;
+                justify-content: flex-end;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="fixed-side-ad">
+    <h4>🎁 限时福利</h4>
+    <p>每满29减10</p>
+    <p>5折封顶</p>
+    <p>低至9.9包邮</p>
+</div>
+
+<div class="container">
+    <!-- 头部区域 -->
+    <div class="hero-header">
+        <h1>国庆大放价</h1>
+        <div class="sub">长假阅读 5折封顶</div>
+        <div class="tagline">📖 全场海量童书·亲子读物特惠 📖</div>
+        <!-- 购物车和搜索框图标（悬停旋转） -->
+        <div class="header-icons">
+            <div class="icon-btn">🔍</div>
+            <div class="icon-btn">🛒</div>
+        </div>
+    </div>
+
+    <!-- 导航菜单 -->
+    <div class="nav-menu">
+        <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">电子书</a></li>
+            <li><a href="#">童书5折</a></li>
+            <li><a href="#">亲子读物</a></li>
+            <li><a href="#">9.9包邮</a></li>
+            <li><a href="#">新书首发</a></li>
+        </ul>
+        <div class="relative-deco">🔥 热卖中 🔥</div>
+    </div>
+
+    <!-- 轮播图区域（从下向上动画） -->
+    <div class="carousel-section">
+        <div class="carousel-container">
+            <div class="carousel-slides">
+                <img class="carousel-slide" src="1.jpg" alt="轮播1" onerror="this.src='https://picsum.photos/id/20/1300/320'">
+                <img class="carousel-slide" src="2.jpg" alt="轮播2" onerror="this.src='https://picsum.photos/id/26/1300/320'">
+                <img class="carousel-slide" src="3.jpg" alt="轮播3" onerror="this.src='https://picsum.photos/id/38/1300/320'">
+            </div>
+        </div>
+    </div>
+
+    <!-- 主体三栏布局 -->
+    <div class="main-layout clearfix">
+        <!-- 左侧栏 -->
+        <div class="left-nav">
+            <h3>📚 图书分类</h3>
+            <ul class="category-list">
+                <li><a href="#">电子书 · 每满29减10</a></li>
+                <li><a href="#">童书 5折封顶</a></li>
+                <li><a href="#">3-6岁童书</a></li>
+                <li><a href="#">儿童绘本</a></li>
+                <li><a href="#">儿童百科</a></li>
+                <li><a href="#">儿童小说</a></li>
+                <li><a href="#">儿童文学</a></li>
+                <li><a href="#">儿童故事</a></li>
+                <li><a href="#">儿童漫画</a></li>
+                <li><a href="#">亲子读物 · 低至9.9包邮</a></li>
+                <li><a href="#">儿童科普</a></li>
+                <li><a href="#">儿童艺术/音乐</a></li>
+            </ul>
+            <div class="left-abs-tag">✨ 畅销榜 ✨</div>
+        </div>
+
+        <!-- 中间栏 -->
+        <div class="center-content">
+            <div class="feature-first">
+                <div class="featured-item">
+                    <div class="feature-img">
+                        <img src="a.jpg" alt="长假阅读精选集" onerror="this.src='https://picsum.photos/id/20/110/140'">
+                    </div>
+                    <div class="feature-info">
+                        <h4>《长假阅读精选集》</h4>
+                        <p>5折特惠 ¥29.9</p>
+                        <small>每满29减10 可叠加</small>
+                    </div>
+                    <div class="abs-badge">限时5折</div>
+                    <div class="hover-mask">📌 立即购买 享受折上折</div>
+                </div>
+            </div>
+
+            <!-- 热门推荐 - 鼠标悬停右移、阴影加深、放大 -->
+            <div class="hot-section">
+                <h3>🔥 热门推荐</h3>
+                <div class="hot-goods">
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="b.jpg" alt="猜猜我有多爱你" onerror="this.src='https://picsum.photos/id/24/80/100'"></div>
+                        <p>猜猜我有多爱你</p>
+                        <span class="price">¥29.9</span>
+                    </div>
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="c.webp" alt="DK儿童百科全书" onerror="this.src='https://picsum.photos/id/26/80/100'"></div>
+                        <p>DK儿童百科全书</p>
+                        <span class="price">¥79</span>
+                    </div>
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="d.webp" alt="小王子立体书" onerror="this.src='https://picsum.photos/id/29/80/100'"></div>
+                        <p>小王子立体书</p>
+                        <span class="price">¥49.9</span>
+                    </div>
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="c.jpg" alt="神奇校车" onerror="this.src='https://picsum.photos/id/32/80/100'"></div>
+                        <p>神奇校车·桥梁版</p>
+                        <span class="price">¥59</span>
+                    </div>
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="e.webp" alt="故宫里的大怪兽" onerror="this.src='https://picsum.photos/id/38/80/100'"></div>
+                        <p>故宫里的大怪兽</p>
+                        <span class="price">¥69</span>
+                    </div>
+                    <div class="hot-card">
+                        <div class="book-img-small"><img src="f.webp" alt="不一样的卡梅拉" onerror="this.src='https://picsum.photos/id/42/80/100'"></div>
+                        <p>不一样的卡梅拉</p>
+                        <span class="price">¥45</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 新书上市表格 -->
+            <div class="new-table-section">
+                <h3>📘 新书上市</h3>
+                <table class="book-table">
+                    <thead>
+                        <tr><th>书名</th><th>作者</th><th>促销价</th><th>折扣</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>《长安的荔枝》</td><td>马伯庸</td><td>¥34.5</td><td>5折</td></tr>
+                        <tr><td>《儿童思维训练》</td><td>曲少云</td><td>¥39.9</td><td>每满29减10</td></tr>
+                        <tr><td>《小学生心理漫画》</td><td>小禾心理</td><td>¥49.9</td><td>9.9包邮</td></tr>
+                        <tr><td>《屁屁侦探读本》</td><td>トロル</td><td>¥68</td><td>5折封顶</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 右侧栏 -->
+        <div class="right-ads">
+            <div class="promo-card">
+                <h4>📢 国庆大促</h4>
+                <ul>
+                    <li>✔️ 电子书每满29减10</li>
+                    <li>✔️ 童书5折封顶</li>
+                    <li>✔️ 低至9.9元包邮</li>
+                    <li>✔️ 亲子读物满199减30</li>
+                    <li>✔️ 新书尝鲜价</li>
+                </ul>
+                <!-- 登录按钮悬停渐变+缩放 -->
+                <div class="coupon">🎟️ 领券中心 →</div>
+            </div>
+            <div class="ad-img">
+                <span>🎈📚</span>
+                <p>3-6岁童书专区<br>5折封顶</p>
+                <img class="banner-img" src="g.webp" alt="童书促销" onerror="this.src='https://picsum.photos/id/13/200/120'">
+                <small>点击选购</small>
+            </div>
+            <div style="position: relative; margin-top: 20px; text-align:center; background:#ffefdf; border-radius:20px; padding:8px;">
+                <span style="position: absolute; top:-8px; left:10px; background:#ff884d; color:white; font-size:10px; padding:0 6px; border-radius:10px;">hot</span>
+                <span>亲子读物推荐 ></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 国庆阅读盛宴 · 所有图书正版保证 | 活动时间 2025.10.1-10.7</p>
+        <p>儿童绘本 · 儿童百科 · 儿童文学 · 儿童故事 · 陪伴成长每一步</p>
+    </div>
+</div>
+
+</body>
+</html>
